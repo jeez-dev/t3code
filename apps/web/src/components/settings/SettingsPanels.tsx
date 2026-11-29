@@ -904,6 +904,31 @@ export function GeneralSettingsPanel() {
             />
           }
         />
+        <SettingsRow
+          {...searchableSetting("compact-sidebar-rows")}
+          description="Show each thread on one line: project icon, title, and status. Also toggled from the sidebar footer."
+          resetAction={
+            settings.sidebarCompactRows !== DEFAULT_UNIFIED_SETTINGS.sidebarCompactRows ? (
+              <SettingResetButton
+                label="compact thread rows"
+                onClick={() =>
+                  updateSettings({
+                    sidebarCompactRows: DEFAULT_UNIFIED_SETTINGS.sidebarCompactRows,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.sidebarCompactRows}
+              onCheckedChange={(checked) =>
+                updateSettings({ sidebarCompactRows: Boolean(checked) })
+              }
+              aria-label="Compact thread rows"
+            />
+          }
+        />
       </SettingsSection>
 
       <SettingsSection id="confirmations" title="Confirmations">

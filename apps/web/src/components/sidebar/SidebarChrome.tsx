@@ -1,10 +1,21 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  Rows2Icon,
+  Rows4Icon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { memo } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
-import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
+import {
+  updateClientSettings,
+  useClientSettings,
+  useEnvironmentIdentificationMode,
+} from "../../hooks/useSettings";
 import { shortcutLabelForCommand } from "../../keybindings";
 import {
   navigateHistory,
@@ -218,6 +229,30 @@ function SidebarUtilityItem({
   );
 }
 
+function SidebarCompactRowsToggle() {
+  const compactRows = useClientSettings((settings) => settings.sidebarCompactRows);
+  const label = compactRows ? "Show threads as cards" : "Show threads as compact rows";
+  return (
+    <SidebarMenuItem className="shrink-0">
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <SidebarMenuButton
+              aria-label="Compact thread rows"
+              aria-pressed={compactRows}
+              onClick={() => void updateClientSettings({ sidebarCompactRows: !compactRows })}
+              size="icon"
+            >
+              {compactRows ? <Rows2Icon /> : <Rows4Icon />}
+            </SidebarMenuButton>
+          }
+        />
+        <TooltipPopup side="top">{label}</TooltipPopup>
+      </Tooltip>
+    </SidebarMenuItem>
+  );
+}
+
 const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
@@ -283,6 +318,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label="Usage"
             onClick={handleUsageClick}
           />
+          <SidebarCompactRowsToggle />
         </>
       )}
       <SidebarThreadUndoNotice />
