@@ -158,10 +158,11 @@ cannot drag threads, and the Working section is off. Each device keeps its own c
 
 ### Compact rows
 
-On web and desktop, the rows button in the sidebar footer, or **Settings → General → Compact
-thread rows**, shows each pinned, active, and working thread on one line: project icon, title,
-and a status icon. Hover the icon for the status name; the row's tooltip still shows its branch
-and pull requests. Each device keeps its own choice.
+On web and desktop, pinned, active, and working threads show on one line: project icon, title,
+status icon, and how long ago the thread last moved. Hover the icon for the status name; the
+row's tooltip still shows its branch and pull requests. Turn off **Settings → General → Compact
+thread rows**, or use the rows button in the sidebar footer, for the taller cards. Each device
+keeps its own choice.
 
 ## Settle finished work
 

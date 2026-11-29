@@ -1305,21 +1305,28 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
                         />
                         <TooltipPopup side="top">Dismiss Woke notification</TooltipPopup>
                       </Tooltip>
-                    ) : compact && topStatus ? (
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <span
-                              role="img"
-                              aria-label={topStatus.label}
-                              className={cn("inline-flex items-center", topStatus.className)}
-                            />
-                          }
-                        >
-                          <TopStatusIcon icon={topStatus.icon} className="size-3.5" />
-                        </TooltipTrigger>
-                        <TooltipPopup side="top">{topStatus.label}</TooltipPopup>
-                      </Tooltip>
+                    ) : compact ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        {topStatus ? (
+                          <Tooltip>
+                            <TooltipTrigger
+                              render={
+                                <span
+                                  role="img"
+                                  aria-label={topStatus.label}
+                                  className={cn("inline-flex items-center", topStatus.className)}
+                                />
+                              }
+                            >
+                              <TopStatusIcon icon={topStatus.icon} className="size-3.5" />
+                            </TooltipTrigger>
+                            <TooltipPopup side="top">{topStatus.label}</TooltipPopup>
+                          </Tooltip>
+                        ) : null}
+                        <span className="min-w-6 text-right text-xs tabular-nums">
+                          <RelativeTimeLabel timestamp={threadTimeTimestamp(thread)} />
+                        </span>
+                      </span>
                     ) : inFolder && topStatus ? (
                       // Folder rows have no status line, so the status takes the time slot.
                       <span
