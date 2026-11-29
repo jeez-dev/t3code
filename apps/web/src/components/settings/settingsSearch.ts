@@ -454,6 +454,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: ["hide fold running monitoring threads inbox sidebar shelf"],
   },
   {
+    id: "compact-sidebar-rows",
+    title: "Compact thread rows",
+    to: "/settings/general",
+    searchTerms: ["sidebar dense one line single line list density cards"],
+  },
+  {
     id: "boring-sidebar",
     title: "Boring sidebar (group by project)",
     to: "/settings/labs",

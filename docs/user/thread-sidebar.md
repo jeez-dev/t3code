@@ -156,6 +156,13 @@ needs you. Use the pen button on a folder, or right-click it, to start a thread 
 Pinned threads stay above the folders, and Snoozed and Settled stay below them. In this mode you
 cannot drag threads, and the Working section is off. Each device keeps its own choice.
 
+### Compact rows
+
+On web and desktop, the rows button in the sidebar footer, or **Settings → General → Compact
+thread rows**, shows each pinned, active, and working thread on one line: project icon, title,
+and a status icon. Hover the icon for the status name; the row's tooltip still shows its branch
+and pull requests. Each device keeps its own choice.
+
 ## Settle finished work
 
 Choose **Settle thread** from its menu to move finished work out of the active list
